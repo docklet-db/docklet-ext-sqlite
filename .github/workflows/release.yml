@@ -3,9 +3,21 @@ name: Release
 on:
   push:
     tags: ["v*"]
+    branches: ["main"]
+    paths:
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/release.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+
+env:
+  CARGO_INCREMENTAL: "0"
 
 jobs:
   build:
@@ -35,10 +47,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: "ext-${{ matrix.platform }}"
+          cache-on-failure: false
       - if: matrix.native
         run: cargo test --target ${{ matrix.target }}
       - run: cargo build --release --target ${{ matrix.target }} --bin docklet-driver-sqlite
       - name: Package
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
@@ -49,12 +66,14 @@ jobs:
           cp manifest.json dist/sqlite/
           tar -czf "packages/docklet-driver-sqlite-$version-${{ matrix.platform }}.tar.gz" -C dist/sqlite .
       - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
         with:
           name: package-${{ matrix.platform }}
           path: packages/*.tar.gz
 
   release:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
