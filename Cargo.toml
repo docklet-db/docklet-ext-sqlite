@@ -13,7 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 async-trait = "0.1"
-docklet-driver-api = { git = "https://github.com/SliverKeigo/docklet-driver-api.git", tag = "v0.1.4", features = ["protocol"] }
+docklet-driver-api = { git = "https://github.com/docklet-db/docklet-driver-api.git", tag = "v0.1.4", features = ["protocol"] }
 rusqlite = { version = "0.37", features = ["bundled", "column_decltype"] }
 
 [dev-dependencies]

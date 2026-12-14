@@ -1,6 +1,6 @@
 # docklet-ext-sqlite
 
-[Docklet](https://github.com/SliverKeigo/docklet-app) 的 SQLite 3 数据库驱动，通过 `rusqlite`（`bundled`）内置最新 SQLite 引擎，**无需安装任何系统库**。预编译发布覆盖 macOS（`arm64` / `x64`）、Linux（`x64`）与 Windows（`x64`）。
+[Docklet](https://github.com/docklet-db/docklet-app) 的 SQLite 3 数据库驱动，通过 `rusqlite`（`bundled`）内置最新 SQLite 引擎，**无需安装任何系统库**。预编译发布覆盖 macOS（`arm64` / `x64`）、Linux（`x64`）与 Windows（`x64`）。
 
 ## 安装
 
@@ -8,7 +8,7 @@
 
 ## 功能特性
 
-驱动作为独立进程运行，实现 [docklet-driver-api](https://github.com/SliverKeigo/docklet-driver-api) 协议，支持：
+驱动作为独立进程运行，实现 [docklet-driver-api](https://github.com/docklet-db/docklet-driver-api) 协议，支持：
 
 - **灵活打开**：支持本地 SQLite 文件与 `:memory:` 内存库，免密码直连，并在文件与内存库均严格强制只读保护模式。
 - **完整元数据**：通过 `sqlite_master` 与 `PRAGMA` 读取表、视图、列、复合主键顺序、索引、外键、触发器、DDL 与导出。

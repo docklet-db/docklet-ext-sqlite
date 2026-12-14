@@ -32,7 +32,7 @@ dependencies = [
 [[package]]
 name = "docklet-driver-api"
 version = "0.1.4"
-source = "git+https://github.com/SliverKeigo/docklet-driver-api.git?tag=v0.1.4#848dd85782b6bef42b9a6c8127d50b96b2c344a9"
+source = "git+https://github.com/docklet-db/docklet-driver-api.git?tag=v0.1.4#848dd85782b6bef42b9a6c8127d50b96b2c344a9"
 dependencies = [
  "async-trait",
  "futures-executor",
