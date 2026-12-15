@@ -1,6 +1,6 @@
 [package]
 name = "docklet-ext-sqlite"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.85"
 description = "SQLite driver for Docklet"
@@ -13,9 +13,12 @@ path = "src/main.rs"
 
 [dependencies]
 async-trait = "0.1"
-docklet-driver-api = { git = "https://github.com/docklet-db/docklet-driver-api.git", tag = "v0.1.4", features = ["protocol"] }
+docklet-driver-api = { git = "https://github.com/docklet-db/docklet-driver-api.git", tag = "v0.1.6", features = ["protocol"] }
 rusqlite = { version = "0.37", features = ["bundled", "column_decltype"] }
 
 [dev-dependencies]
 futures-executor = "0.3"
 serde_json = "1"
+
+[profile.release]
+lto = "thin"

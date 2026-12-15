@@ -7,7 +7,13 @@ on:
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
+      - "manifest.json"
+      - "src/**"
+      - "tests/**"
+      - "scripts/**"
       - ".github/workflows/release.yml"
+  pull_request:
+    branches: ["main"]
 
 permissions:
   contents: write
@@ -41,6 +47,10 @@ jobs:
             os: windows-latest
             target: x86_64-pc-windows-msvc
             native: true
+          - platform: windows-arm64
+            os: windows-latest
+            target: aarch64-pc-windows-msvc
+            native: false
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +69,7 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
+          rm -rf dist/sqlite
           mkdir -p dist/sqlite packages
           exe="docklet-driver-sqlite"
           [ -f "target/${{ matrix.target }}/release/${exe}.exe" ] && exe="${exe}.exe"

@@ -3,8 +3,8 @@
   "kind": "sqlite",
   "name": "SQLite",
   "description": "SQLite 3 本地数据库（内置 SQLite 引擎，无需额外依赖）",
-  "version": "0.1.1",
-  "apiVersion": "0.1.4",
+  "version": "0.1.2",
+  "apiVersion": "0.1.6",
   "executable": "docklet-driver-sqlite",
   "settings": []
 }
